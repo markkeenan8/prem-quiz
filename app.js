@@ -3,6 +3,7 @@
   const app = document.getElementById('app');
   const STORE = 'topFlightDaily.v1';
   const BANK_VERSION = 2;
+  const RESET_DAILY_DATE = '2026-12-31';
   const ROUND_SIZE = 7;
   const CYCLE_DAYS = Math.floor(window.QUESTIONS.length / ROUND_SIZE);
   const today = () => new Date().toISOString().slice(0, 10);
@@ -17,6 +18,11 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
       const restored = { ...defaultState(), ...(saved || {}), settings: { ...defaultState().settings, ...(saved?.settings || {}) }, history: saved?.history || {} };
+      if (restored.dailyResetDate !== RESET_DAILY_DATE) {
+        delete restored.history[RESET_DAILY_DATE];
+        if (restored.active?.date === RESET_DAILY_DATE) restored.active = null;
+        restored.dailyResetDate = RESET_DAILY_DATE;
+      }
       if (restored.active && restored.active.bankVersion !== BANK_VERSION) restored.active = null;
       return restored;
     } catch { return defaultState(); }
