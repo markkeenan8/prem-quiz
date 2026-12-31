@@ -171,7 +171,7 @@
     ['Players','Name a player among the Premier League’s all-time assist leaders.','Ryan Giggs|Kevin De Bruyne|Cesc Fàbregas','Wayne Rooney|Frank Lampard|Mohamed Salah','Dennis Bergkamp|David Silva|Steven Gerrard|James Milner'],
     ['Players','Name a player with at least 150 Premier League goals.','Alan Shearer|Harry Kane|Wayne Rooney','Mohamed Salah|Andrew Cole|Sergio Agüero','Frank Lampard|Thierry Henry|Robbie Fowler|Jermain Defoe'],
     ['Players','Name a Premier League Golden Boot winner from the 2020s.','Mohamed Salah|Erling Haaland|Harry Kane','Jamie Vardy|Son Heung-min','Sadio Mané|Pierre-Emerick Aubameyang'],
-    ['Players','Name a Premier League Player of the Season winner from 2019/20 onward.','Kevin De Bruyne|Mohamed Salah|Erling Haaland|Bruno Fernandes','Ruben Dias|Phil Foden','Alan Shearer|Peter Schmeichel|Juninho|Michael Owen'],
+    ['Players','Name a Premier League Player of the Season winner from 2019/20 onward.','Kevin De Bruyne|Mohamed Salah|Erling Haaland|Bruno Fernandes','Ruben Dias|Phil Foden',''],
     ['Players','Name a Premier League Young Player of the Season winner.','Phil Foden|Erling Haaland|Cole Palmer','Trent Alexander-Arnold|Ryan Gravenberch|Nico O’Reilly',''],
     ['Players','Name a Premier League Golden Glove winner from 2015 onward.','David de Gea|Ederson|Alisson Becker','Petr Čech|David Raya|Jordan Pickford','Matz Sels|Édouard Mendy|Joe Hart'],
     ['Players','Name a player who won a Premier League award in 2025/26.','Erling Haaland|Bruno Fernandes','David Raya','Nico O’Reilly'],
