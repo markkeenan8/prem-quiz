@@ -2,8 +2,8 @@
   'use strict';
   const app = document.getElementById('app');
   const STORE = 'topFlightDaily.v1';
-  const BANK_VERSION = 3;
-  const DAILY_RESET_TOKEN = '2026-12-31-question-bank-reset-v2';
+  const BANK_VERSION = 4;
+  const DAILY_RESET_TOKEN = '2026-12-31-question-bank-reset-v3';
   const ROUND_SIZE = 7;
   const CYCLE_DAYS = Math.floor(window.QUESTIONS.length / ROUND_SIZE);
   const today = () => new Date().toISOString().slice(0, 10);

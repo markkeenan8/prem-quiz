@@ -228,7 +228,7 @@ window.QUESTIONS = [
     "Name a Premier League player from Portugal.",
     "Cristiano Ronaldo|Bruno Fernandes|Bernardo Silva",
     "Ruben Dias|João Moutinho|Diogo Jota",
-    "Nani|Ricardo Carvalho|João Cancelo"
+    "Nani|Ricardo Carvalho|João Cancelo|José Bosingwa"
   ],
   [
     "Players",
@@ -339,14 +339,14 @@ window.QUESTIONS = [
     "Managers",
     "Name a manager who has won the Premier League.",
     "Alex Ferguson|Pep Guardiola",
-    "José Mourinho|Arsène Wenger",
+    "José Mourinho|Arsène Wenger|Arne Slot",
     "Claudio Ranieri|Jürgen Klopp"
   ],
   [
     "Managers",
     "Name a Premier League title-winning manager from outside England.",
     "Pep Guardiola|José Mourinho",
-    "Jürgen Klopp|Carlo Ancelotti",
+    "Jürgen Klopp|Carlo Ancelotti|Arne Slot",
     "Arsène Wenger|Claudio Ranieri"
   ],
   [
