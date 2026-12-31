@@ -2,8 +2,8 @@
   'use strict';
   const app = document.getElementById('app');
   const STORE = 'topFlightDaily.v1';
-  const BANK_VERSION = 2;
-  const RESET_DAILY_DATE = '2026-12-31';
+  const BANK_VERSION = 3;
+  const DAILY_RESET_TOKEN = '2026-12-31-question-bank-reset-v2';
   const ROUND_SIZE = 7;
   const CYCLE_DAYS = Math.floor(window.QUESTIONS.length / ROUND_SIZE);
   const today = () => new Date().toISOString().slice(0, 10);
@@ -18,10 +18,10 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
       const restored = { ...defaultState(), ...(saved || {}), settings: { ...defaultState().settings, ...(saved?.settings || {}) }, history: saved?.history || {} };
-      if (restored.dailyResetDate !== RESET_DAILY_DATE) {
-        delete restored.history[RESET_DAILY_DATE];
-        if (restored.active?.date === RESET_DAILY_DATE) restored.active = null;
-        restored.dailyResetDate = RESET_DAILY_DATE;
+      if (restored.dailyResetToken !== DAILY_RESET_TOKEN) {
+        restored.history = {};
+        restored.active = null;
+        restored.dailyResetToken = DAILY_RESET_TOKEN;
       }
       if (restored.active && restored.active.bankVersion !== BANK_VERSION) restored.active = null;
       return restored;
@@ -61,7 +61,7 @@
   }
   function deckForDay(date) {
     const day = dayNumber(date), cycle = Math.floor(day / CYCLE_DAYS), slot = ((day % CYCLE_DAYS) + CYCLE_DAYS) % CYCLE_DAYS;
-    const deck = window.QUESTIONS.map((_, i) => i), random = rng(cycle ^ 0xD1A1F00D);
+    const deck = window.QUESTIONS.map((_, i) => i), random = rng(cycle ^ 0xD1A1F00D ^ Math.imul(BANK_VERSION, 0x9E3779B9));
     for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
     return deck.slice(slot * ROUND_SIZE, (slot + 1) * ROUND_SIZE);
   }
@@ -82,16 +82,20 @@
   function answerMatch(question, answer) {
     const target = norm(answer);
     if (!target) return null;
-    let found = null;
+    const entries = [];
     question.slice(2, 5).forEach((group, tier) => {
       group.split('|').forEach(entry => {
         const [name, ...aliases] = entry.split(':');
-        const candidates = [name, ...aliases];
-        const people = ['Players', 'Managers'].includes(question[0]);
-        if (!found && candidates.some(word => norm(word) === target || (people && norm(word.split(/\s+/).at(-1)) === target))) found = { x: tier + 1, answer: name };
+        entries.push({ name, tier, candidates: [name, ...aliases].map(norm) });
       });
     });
-    return found;
+    const exact = entries.find(entry => entry.candidates.includes(target));
+    if (exact) return { x: exact.tier + 1, answer: exact.name };
+    if (target.length < 3) return null;
+    const partial = entries
+      .filter(entry => entry.candidates.some(candidate => candidate.length >= 3 && (candidate.includes(target) || target.includes(candidate))))
+      .sort((a, b) => a.tier - b.tier)[0];
+    return partial ? { x: partial.tier + 1, answer: partial.name } : null;
   }
   function nextQuestion() {
     const g = state.active;

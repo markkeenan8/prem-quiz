@@ -204,10 +204,10 @@ window.QUESTIONS = [
   ],
   [
     "Players",
-    "Name a Premier League player from France.",
+    "Name a French player who has played in the Premier League.",
     "Thierry Henry|N’Golo Kanté|Patrick Vieira",
-    "Eric Cantona|Olivier Giroud|Claude Makélélé",
-    "Robert Pirès|Louis Saha|Laurent Koscielny"
+    "Eric Cantona|Olivier Giroud|Claude Makélélé|Nicolas Anelka|Patrice Evra|Paul Pogba",
+    "Robert Pirès|Louis Saha|Laurent Koscielny|Raphaël Varane|Fabien Barthez|Samir Nasri|Bacary Sagna|Yohan Cabaye|Dimitri Payet|William Gallas"
   ],
   [
     "Players",
