@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081714">
+  <title>Resetting your quiz</title>
+  <style>
+    :root{color-scheme:dark}body{min-height:100vh;margin:0;display:grid;place-items:center;background:#081714;color:#f2f0e6;font:16px/1.5 system-ui,-apple-system,sans-serif}.card{width:min(440px,calc(100% - 40px));padding:28px;background:#10231e;border:1px solid #273b33;border-radius:16px}h1{font:700 30px Georgia,serif;margin:0 0 8px}p{color:#c3cec5}a{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:8px;background:#b7f23a;color:#10180d;font-weight:800;text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Resetting your quiz</h1>
+    <p id="status">Clearing saved rounds and opening a fresh game…</p>
+    <a href="./?fresh=1">Open the quiz</a>
+  </main>
+  <script>
+    try {
+      const key = 'topFlightDaily.v1';
+      const saved = JSON.parse(localStorage.getItem(key) || '{}');
+      saved.history = {};
+      saved.active = null;
+      saved.dailyResetToken = '2026-12-31-question-bank-reset-v2';
+      localStorage.setItem(key, JSON.stringify(saved));
+    } catch {
+      localStorage.removeItem('topFlightDaily.v1');
+    }
+    setTimeout(() => location.replace('./?fresh=' + Date.now()), 350);
+  </script>
+</body>
+</html>
