@@ -2,6 +2,7 @@
   'use strict';
   const app = document.getElementById('app');
   const STORE = 'topFlightDaily.v1';
+  const BANK_VERSION = 2;
   const ROUND_SIZE = 7;
   const CYCLE_DAYS = Math.floor(window.QUESTIONS.length / ROUND_SIZE);
   const today = () => new Date().toISOString().slice(0, 10);
@@ -15,13 +16,39 @@
   function readState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-      return { ...defaultState(), ...(saved || {}), settings: { ...defaultState().settings, ...(saved?.settings || {}) }, history: saved?.history || {} };
+      const restored = { ...defaultState(), ...(saved || {}), settings: { ...defaultState().settings, ...(saved?.settings || {}) }, history: saved?.history || {} };
+      if (restored.active && restored.active.bankVersion !== BANK_VERSION) restored.active = null;
+      return restored;
     } catch { return defaultState(); }
   }
   function save() { localStorage.setItem(STORE, JSON.stringify(state)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function norm(s) { return String(s).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); }
   function dayNumber(date) { return Math.floor(Date.parse(`${date}T00:00:00Z`) / 86400000); }
+  const GROUNDS = [
+    ['Newcastle', 'St James’ Park', 272, 47], ['Sunderland', 'Stadium of Light', 255, 60], ['Middlesbrough', 'Riverside Stadium', 284, 77],
+    ['Leeds', 'Elland Road', 241, 97], ['Sheffield', 'Bramall Lane', 250, 119], ['Nottingham', 'City Ground', 273, 137],
+    ['Liverpool', 'Anfield', 193, 130], ['Manchester', 'Old Trafford', 216, 142], ['Burnley', 'Turf Moor', 232, 113],
+    ['Birmingham', 'Villa Park', 256, 169], ['Wolverhampton', 'Molineux', 245, 184], ['London', 'Emirates Stadium', 299, 195],
+    ['Southampton', 'St Mary’s Stadium', 283, 222], ['Brighton', 'Amex Stadium', 321, 220], ['London', 'Stamford Bridge', 305, 203],
+    ['London', 'Tottenham Hotspur Stadium', 311, 187]
+  ];
+  function tourFor(date) {
+    const first = ((dayNumber(date) % GROUNDS.length) + GROUNDS.length) % GROUNDS.length;
+    return Array.from({ length: 8 }, (_, i) => GROUNDS[(first + i) % GROUNDS.length]);
+  }
+  function renderTourMap(date, score = 0, compact = false) {
+    const tour = tourFor(date === 'practice' ? today() : date);
+    const points = tour.map(g => `${g[2]},${g[3]}`).join(' ');
+    const pathLength = tour.slice(1).reduce((sum, g, i) => sum + Math.hypot(g[2] - tour[i][2], g[3] - tour[i][3]), 0);
+    const progress = Math.max(0, Math.min(1, score / 21)) * (tour.length - 1);
+    const segment = Math.min(tour.length - 2, Math.floor(progress));
+    const mix = progress - segment;
+    const x = tour[segment][2] + (tour[segment + 1][2] - tour[segment][2]) * mix;
+    const y = tour[segment][3] + (tour[segment + 1][3] - tour[segment][3]) * mix;
+    const place = tour[Math.min(tour.length - 1, Math.floor(progress))][0];
+    return `<section class="tour-card ${compact ? 'tour-compact' : ''}" aria-label="Today’s Premier League ground tour"><div class="tour-heading"><div><span class="eyebrow">${date === 'practice' ? 'Practice route' : 'Today’s ground tour'}</span><strong>${esc(tour[0][0])} → ${esc(tour[7][0])}</strong></div><span class="tour-position">${esc(place)}</span></div><svg class="tour-map" viewBox="0 0 400 260" role="img" aria-label="A route between eight Premier League grounds; marker at ${esc(place)}"><path class="england-shape" d="M105 14 137 18 152 30 180 26 198 43 215 44 228 60 246 62 263 76 280 77 291 92 307 94 319 111 331 115 329 133 342 145 335 158 345 172 335 184 343 198 330 211 321 230 306 238 292 232 279 243 263 232 250 241 235 229 218 231 207 218 191 221 178 207 161 208 150 192 135 187 126 169 113 159 116 142 104 129 112 112 103 98 114 82 106 65 117 50 107 35Z"/><polyline class="tour-line" points="${points}"/><polyline class="tour-travelled" points="${points}" style="stroke-dasharray:${pathLength};stroke-dashoffset:${pathLength * (1 - progress / 7)}"/>${tour.map((g,i)=>`<circle class="tour-stop ${i <= progress ? 'visited' : ''}" cx="${g[2]}" cy="${g[3]}" r="${i === 0 || i === 7 ? 4 : 3}"/>`).join('')}<circle class="tour-player" cx="${x}" cy="${y}" r="7"/><circle class="tour-player-core" cx="${x}" cy="${y}" r="2.5"/></svg><div class="tour-caption">${tour.map((g,i)=>`<span class="${i===0?'tour-start':''} ${i===7?'tour-finish':''}">${esc(g[0])}</span>`).join('')}</div></section>`;
+  }
   function rng(seed) {
     let x = seed >>> 0;
     return () => { x += 0x6D2B79F5; let t = x; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -35,13 +62,13 @@
   function newRound(practice) {
     const date = practice ? 'practice' : today();
     const deck = practice ? window.QUESTIONS.map((_, i) => i).sort(() => Math.random() - .5).slice(0, ROUND_SIZE) : deckForDay(date);
-    state.active = { date, practice, deck, index: 0, results: [], deadline: state.settings.timer ? Date.now() + 25000 : null };
+    state.active = { date, practice, deck, index: 0, results: [], bankVersion: BANK_VERSION, deadline: state.settings.timer ? Date.now() + 25000 : null };
     message = ''; hintOpen = false; save(); renderGame();
   }
   function startRound(practice = false) {
     const date = practice ? 'practice' : today();
     if (!practice && state.history[date]) return renderResult(date, state.history[date], false);
-    if (!practice && state.active?.date === date && !state.active.practice) { hintOpen = false; message = ''; renderGame(); return; }
+    if (!practice && state.active?.date === date && !state.active.practice && state.active.bankVersion === BANK_VERSION) { hintOpen = false; message = ''; renderGame(); return; }
     if (practice && state.active?.practice) { hintOpen = false; message = ''; renderGame(); return; }
     newRound(practice);
   }
@@ -53,7 +80,9 @@
     question.slice(2, 5).forEach((group, tier) => {
       group.split('|').forEach(entry => {
         const [name, ...aliases] = entry.split(':');
-        if ([name, ...aliases].some(word => norm(word) === target)) found = { x: tier + 1, answer: name };
+        const candidates = [name, ...aliases];
+        const people = ['Players', 'Managers'].includes(question[0]);
+        if (!found && candidates.some(word => norm(word) === target || (people && norm(word.split(/\s+/).at(-1)) === target))) found = { x: tier + 1, answer: name };
       });
     });
     return found;
@@ -119,9 +148,9 @@
     save();
     const done = !!state.history[today()];
     const resume = state.active?.date === today() && !state.active.practice;
-    app.innerHTML = `<section class="hero"><div class="eyebrow">Seven questions · one shared daily round</div><h1>THE PREMIER<br><span>LEAGUE,</span> YOUR WAY.</h1><p>Know the big names. Find a less obvious answer.<br>The rarer your answer, the more points you take home.</p><div class="hero-meta">7 questions · ${state.settings.timer ? '25 seconds each' : 'untimed'} · ${window.QUESTIONS.length} questions in the pool</div></section>
+    app.innerHTML = `<section class="hero"><div class="eyebrow">Seven questions · one shared daily round</div><h1>THE PREMIER<br><span>LEAGUE,</span> YOUR WAY.</h1><p>Know the big names. Find a less obvious answer.<br>The rarer your answer, the more points you take home.</p><div class="hero-meta">7 questions · ${state.settings.timer ? '25 seconds each' : 'untimed'} · ${window.QUESTIONS.length} questions in the pool</div></section>${renderTourMap(today())}
       <section class="action-card"><button class="primary" id="startBtn">${done ? 'View today’s result' : resume ? 'Resume today’s round' : 'Start today’s seven'} &nbsp;→</button>
-      <details class="how"><summary>How to play</summary><p>Everyone gets the same seven questions today. Give a correct answer: common answers score 1×, less common answers 2×, and rarer answers 3×. Wrong guesses cost nothing, so keep trying until the timer runs out or pass.</p></details>
+      <details class="how"><summary>How to play</summary><p>Everyone gets the same seven questions and the same ground tour today. Your 1×, 2× or 3× answers move your marker farther along the route; wrong guesses cost nothing. Wrong guesses cost nothing, so keep trying until the timer runs out or pass.</p></details>
       <div class="home-foot"><strong>Daily round · ${esc(today())}</strong><span>${CYCLE_DAYS} days before the question pool repeats</span></div></section>
       <h2 class="section-title">Your season</h2><div class="cards">${stat(Object.keys(state.history).length,'Played')}${stat(streak(),'Streak')}${stat(bestScore(),'Best score')}</div>`;
     document.getElementById('startBtn').onclick = () => startRound(false);
@@ -139,9 +168,10 @@
     if (!g) return renderHome();
     if (!keepMessage) { message = ''; messageGood = false; }
     const q = qNow(), i = g.index;
+    const journeyScore = g.results.reduce((sum, r) => sum + r.x, 0);
     document.body.classList.toggle('settings-large', state.settings.size === 'large');
     document.body.classList.toggle('settings-largest', state.settings.size === 'largest');
-    app.innerHTML = `<div class="game-top"><span class="game-count">${g.practice ? 'Practice round' : 'Daily'} · question ${i + 1} of 7</span><div class="clock"><span class="clock-ring" id="clockRing"><span id="clock">${state.settings.timer ? Math.max(0, Math.ceil((g.deadline - Date.now()) / 1000)) : '∞'}</span></span></div></div>
+    app.innerHTML = `${renderTourMap(g.date, journeyScore, true)}<div class="game-top"><span class="game-count">${g.practice ? 'Practice round' : 'Daily'} · question ${i + 1} of 7</span><div class="clock"><span class="clock-ring" id="clockRing"><span id="clock">${state.settings.timer ? Math.max(0, Math.ceil((g.deadline - Date.now()) / 1000)) : '∞'}</span></span></div></div>
       <div class="route" aria-label="Question ${i + 1} of 7">${Array.from({ length: 7 }, (_, k) => `<span class="stop ${k < i ? 'done' : k === i ? 'current' : ''}"></span>`).join('')}</div>
       <section class="question-card"><div class="question-category">${esc(q[0])}</div><h2>${esc(q[1])}</h2><div class="question-hint" id="hintText">${hintOpen ? esc(hintFor(q[0])) : ''}</div>
       <form class="answer-form" id="answerForm"><input id="answer" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><button class="go">Go →</button></form>
@@ -162,7 +192,7 @@
   function renderResult(date, results, practice) {
     if (ticker) clearInterval(ticker);
     const score = results.reduce((n, x) => n + x.x, 0);
-    app.innerHTML = `<section class="hero"><div class="eyebrow">${practice ? 'Practice complete' : `Daily round · ${esc(date)}`}</div><h1>FULL<br><span>TIME.</span></h1><div class="result-score">${score}<small style="font:700 22px var(--sans);color:#c5d0c8"> / 21</small></div><p>${score >= 15 ? 'A sharp round. You found some less obvious answers.' : score >= 8 ? 'Solid work. There were a few rarer answers in there.' : 'Every round gets easier once you know the question styles.'}</p></section>
+    app.innerHTML = `<section class="hero"><div class="eyebrow">${practice ? 'Practice complete' : `Daily round · ${esc(date)}`}</div><h1>FULL<br><span>TIME.</span></h1><div class="result-score">${score}<small style="font:700 22px var(--sans);color:#c5d0c8"> / 21</small></div><p>${score >= 15 ? 'A sharp round. You found some less obvious answers.' : score >= 8 ? 'Solid work. There were a few rarer answers in there.' : 'Every round gets easier once you know the question styles.'}</p></section>${renderTourMap(date, score)}
       <div class="result-list">${results.map((r, i) => `<div class="result-row"><div><small>Question ${i + 1} · ${esc(r.topic)}</small>${esc(r.name)}</div><b>${r.x}×</b></div>`).join('')}</div>
       <button class="primary" id="shareBtn">Share result</button><button class="ghost" style="width:100%;margin-top:10px" id="homeBtn">Back to today</button>`;
     document.getElementById('shareBtn').onclick = () => share(date, score, results, practice);
@@ -194,7 +224,7 @@
       openModal('Your journal', `<div class="cards">${stat(days.length, 'Played')}${stat(streak(), 'Streak')}${stat(bestScore(), 'Best score')}</div><h3>Recent rounds</h3>${rounds ? `<div class="history-list">${rounds}</div>` : '<div class="empty">Your completed daily rounds will show here.</div>'}<p class="subtle">Your journal is saved in this browser.</p>`);
     } else {
       const content = {
-        about: `<p>Top Flight Daily is a quick open-answer quiz about the clubs, players, managers, grounds and history of the English Premier League.</p><h3>How it plays</h3><p>Everyone gets the same seven questions each UTC day. You have 25 seconds per question. Wrong guesses cost nothing; try another answer or pass. Common answers score 1×, less common answers 2× and rarer answers 3×.</p><p class="subtle">The answer tiers are editorial starting points. This version does not collect answers or calculate live crowd percentages.</p>`,
+        about: `<p>Top Flight Daily is a quick open-answer quiz about the clubs, players, managers, grounds and history of the English Premier League.</p><h3>How it plays</h3><p>Everyone gets the same seven questions and the same ground tour each UTC day. Your score moves your marker along the route. You have 25 seconds per question. Wrong guesses cost nothing; try another answer or pass. Common answers score 1×, less common answers 2× and rarer answers 3×.</p><p class="subtle">The answer tiers are editorial starting points. This version does not collect answers or calculate live crowd percentages.</p>`,
         privacy: `<p>No sign-in is needed. The site keeps completed rounds, an unfinished round, your streak and settings in this browser’s local storage.</p><p>Your answers are checked in the browser and are not sent to a server. Clearing this browser’s site data removes your journal.</p><h3>Question answers</h3><p>The accepted answers are included in the page code. The rarity tiers are curated and are not based on a live survey.</p>`,
         contact: `<p>Questions, ideas, or something not working?</p><p><a href="https://github.com/markkeenan8/prem-quiz/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p><p class="subtle">This is an unofficial fan project and is not affiliated with the Premier League or its clubs.</p>`
       };

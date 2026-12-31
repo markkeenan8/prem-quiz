@@ -15,17 +15,17 @@ window.QUESTIONS = [
   ],
   [
     "Clubs",
-    "Name one of the two Premier League clubs from Manchester.",
-    "Manchester United:Man United:Man Utd",
-    "Manchester City:Man City",
-    "Manchester United|Manchester City"
+    "Name a Premier League club from North West England.",
+    "Manchester United:Man Utd|Liverpool|Manchester City:Man City",
+    "Everton|Burnley|Blackburn Rovers",
+    "Bolton Wanderers|Wigan Athletic|Blackpool"
   ],
   [
     "Clubs",
-    "Name a Merseyside football club.",
-    "Liverpool",
-    "Everton",
-    "Tranmere Rovers"
+    "Name a club from the Liverpool area that has played in the Premier League or English football league.",
+    "Liverpool|Everton",
+    "Tranmere Rovers|Southport",
+    "Marine|Bootle"
   ],
   [
     "Clubs",
@@ -85,10 +85,10 @@ window.QUESTIONS = [
   ],
   [
     "Clubs",
-    "Name a Premier League club whose name begins with “Black”.",
-    "Blackburn Rovers:Blackburn",
-    "Blackpool",
-    "Blackburn Rovers"
+    "Name a Premier League club whose name begins with B.",
+    "Brentford|Brighton & Hove Albion:Brighton",
+    "Bournemouth|Burnley|Birmingham City",
+    "Blackburn Rovers|Blackpool|Bolton Wanderers"
   ],
   [
     "Clubs",
@@ -106,66 +106,66 @@ window.QUESTIONS = [
   ],
   [
     "Stadiums",
-    "Name the home stadium of Manchester United.",
-    "Old Trafford",
-    "The Theatre of Dreams",
-    "OT"
+    "Name a current or former Premier League stadium.",
+    "Old Trafford|Anfield|Emirates Stadium",
+    "Stamford Bridge|Etihad Stadium|St James’ Park",
+    "Highbury|Maine Road|Upton Park"
   ],
   [
     "Stadiums",
-    "Name a stadium where Arsenal have played home matches.",
-    "Emirates Stadium:Emirates",
-    "Ashburton Grove",
-    "Highbury"
+    "Name a current or former Premier League ground in London.",
+    "Emirates Stadium|Stamford Bridge|Tottenham Hotspur Stadium",
+    "Craven Cottage|Selhurst Park|London Stadium",
+    "Highbury|White Hart Lane|Upton Park"
   ],
   [
     "Stadiums",
-    "Name a famous part of Liverpool FC’s home ground.",
-    "Anfield",
-    "Anfield Road",
-    "The Kop"
+    "Name a former Premier League ground that is no longer its club’s main stadium.",
+    "Highbury|White Hart Lane|Maine Road",
+    "Upton Park|Roker Park|The Dell",
+    "Ayresome Park|Plough Lane|Burnden Park"
   ],
   [
     "Stadiums",
-    "Name the home stadium of Chelsea.",
-    "Stamford Bridge",
-    "The Bridge",
-    "Fulham Road"
-  ],
-  [
-    "Stadiums",
-    "Name a stadium that has been a Tottenham Hotspur home ground.",
-    "Tottenham Hotspur Stadium:Tottenham Stadium",
-    "New White Hart Lane",
-    "White Hart Lane"
-  ],
-  [
-    "Stadiums",
-    "Name a stadium that has been a Manchester City home ground.",
-    "Etihad Stadium:Etihad",
-    "City of Manchester Stadium",
-    "Maine Road"
-  ],
-  [
-    "Stadiums",
-    "Name a stadium that has been a Newcastle United home ground.",
-    "St James’ Park:St James Park",
-    "St. James Park",
-    "Sports Direct Arena"
-  ],
-  [
-    "Stadiums",
-    "Name a Premier League stadium in London.",
-    "Emirates Stadium|Stamford Bridge",
-    "Tottenham Hotspur Stadium|London Stadium",
-    "Craven Cottage|Selhurst Park"
-  ],
-  [
-    "Stadiums",
-    "Name a Premier League stadium in the North West of England.",
+    "Name a Premier League stadium in North West England.",
     "Old Trafford|Anfield",
     "Etihad Stadium|Turf Moor",
     "Goodison Park|Ewood Park"
+  ],
+  [
+    "Stadiums",
+    "Name a Premier League stadium on the south coast.",
+    "Amex Stadium|St Mary’s Stadium",
+    "Vitality Stadium|Fratton Park",
+    "The Dell|Goldstone Ground"
+  ],
+  [
+    "Stadiums",
+    "Name a Premier League stadium in the Midlands.",
+    "Villa Park|King Power Stadium",
+    "City Ground|Molineux",
+    "The Hawthorns|St Andrew’s"
+  ],
+  [
+    "Stadiums",
+    "Name a Premier League stadium in the North East.",
+    "St James’ Park:St James Park",
+    "Stadium of Light",
+    "Riverside Stadium"
+  ],
+  [
+    "Stadiums",
+    "Name a stand at a Premier League stadium.",
+    "The Kop|Stretford End",
+    "Holte End|Matthew Harding Stand",
+    "Sir Alex Ferguson Stand|Bill Shankly Stand"
+  ],
+  [
+    "Stadiums",
+    "Name a Premier League stadium in the North East.",
+    "St James’ Park|Stadium of Light",
+    "Riverside Stadium",
+    "The old Roker Park"
   ],
   [
     "Stadiums",
@@ -176,10 +176,10 @@ window.QUESTIONS = [
   ],
   [
     "Stadiums",
-    "Name a Premier League stadium that has hosted international football.",
-    "Wembley Stadium",
-    "Old Trafford|Villa Park",
-    "St James’ Park|Anfield"
+    "Name a stadium used by a Premier League club as a home ground.",
+    "Anfield|Old Trafford|Emirates Stadium",
+    "Stamford Bridge|St James’ Park|Etihad Stadium",
+    "Highbury|White Hart Lane|Upton Park"
   ],
   [
     "Players",
@@ -193,7 +193,7 @@ window.QUESTIONS = [
     "Name a player who has won the Premier League Player of the Season award.",
     "Mohamed Salah|Kevin De Bruyne|Erling Haaland",
     "Thierry Henry|Cristiano Ronaldo|Alan Shearer",
-    "Virgil van Dijk|Gareth Bale|Alan Shearer"
+    "Virgil van Dijk|Gareth Bale|Eden Hazard"
   ],
   [
     "Players",
@@ -316,24 +316,24 @@ window.QUESTIONS = [
   ],
   [
     "Players",
-    "Name a Premier League player who has played for Everton and Manchester United.",
-    "Wayne Rooney|Marouane Fellaini",
-    "Tim Howard|Phil Neville",
-    "Andrei Kanchelskis|Louis Saha"
+    "Name a Premier League player who has played for Newcastle United.",
+    "Alan Shearer|Andy Cole|Bruno Guimarães",
+    "Michael Owen|Shay Given|Les Ferdinand",
+    "David Ginola|Nolberto Solano|Kevin Keegan"
   ],
   [
     "Players",
-    "Name a Premier League player who has played for Newcastle United and Tottenham Hotspur.",
-    "Les Ferdinand|David Ginola",
-    "Chris Waddle|Jonathan Woodgate",
-    "Stephen Carr|Ruel Fox"
+    "Name a Premier League player who has played for Tottenham Hotspur.",
+    "Harry Kane|Son Heung-min|Gareth Bale",
+    "Luka Modrić|Robbie Keane|Ledley King",
+    "Jermain Defoe|David Ginola|Teddy Sheringham"
   ],
   [
     "Players",
     "Name a Premier League player who has played for Fulham.",
-    "Bernd Leno|Dimitar Berbatov",
-    "Steed Malbranque|Clint Dempsey",
-    "Brian McBride|Luis Boa Morte"
+    "Bernd Leno|Dimitar Berbatov|Clint Dempsey",
+    "Steed Malbranque|Brian McBride|Luis Boa Morte",
+    "Louis Saha|Mark Schwarzer|Ryan Sessegnon"
   ],
   [
     "Managers",
@@ -379,17 +379,17 @@ window.QUESTIONS = [
   ],
   [
     "Managers",
-    "Name a Premier League manager nicknamed ‘The Special One’.",
-    "José Mourinho",
-    "Jose Mourinho",
-    "Mourinho"
+    "Name a Premier League manager known by a nickname.",
+    "José Mourinho:The Special One|Alex Ferguson:Fergie:Sir Alex Ferguson",
+    "Sam Allardyce:Big Sam|Claudio Ranieri:The Tinkerman",
+    "Arsène Wenger:Le Professeur|Roy Hodgson:Woy"
   ],
   [
     "Managers",
     "Name a manager who has managed Chelsea in the Premier League.",
     "José Mourinho|Carlo Ancelotti",
     "Antonio Conte|Claudio Ranieri",
-    "Roberto Di Matteo|Avram Grant"
+    "Roberto Di Matteo|Avram Grant:Grant"
   ],
   [
     "Managers",
@@ -400,17 +400,17 @@ window.QUESTIONS = [
   ],
   [
     "Managers",
-    "Name a manager who has won the Premier League with Manchester United.",
-    "Alex Ferguson",
-    "Sir Alex Ferguson",
-    "Ferguson"
+    "Name a manager who has managed Manchester United in the Premier League era.",
+    "Alex Ferguson|José Mourinho",
+    "David Moyes|Louis van Gaal|Ole Gunnar Solskjær",
+    "Ralf Rangnick|Erik ten Hag|Ruben Amorim"
   ],
   [
     "Managers",
-    "Name a manager who has won the Premier League with Arsenal.",
-    "Arsène Wenger",
-    "Arsene Wenger",
-    "Wenger"
+    "Name a manager who has managed Arsenal in the Premier League era.",
+    "Arsène Wenger|Mikel Arteta",
+    "Unai Emery|Bruce Rioch",
+    "George Graham|Freddie Ljungberg"
   ],
   [
     "Managers",
@@ -428,21 +428,21 @@ window.QUESTIONS = [
   ],
   [
     "History",
-    "What year did the Premier League begin?",
-    "1992:1992–93|1992-93",
-    "The 1992 season|Nineteen ninety-two",
-    "1992"
+    "Name a season from the Premier League’s first decade.",
+    "1992–93|1993–94|1994–95",
+    "1995–96|1996–97|1997–98",
+    "1998–99|1999–00|2000–01"
   ],
   [
     "History",
-    "How many clubs started the first Premier League season?",
-    "22|Twenty-two",
-    "Twenty two clubs|22 teams",
-    "22 clubs"
+    "Name an English top-flight title-winning club that has played in the Premier League.",
+    "Manchester United|Arsenal|Liverpool",
+    "Blackburn Rovers|Chelsea|Leicester City",
+    "Nottingham Forest|Aston Villa|Everton"
   ],
   [
     "History",
-    "Name a club that played in the first Premier League season.",
+    "Name an original Premier League club from the 1992–93 season.",
     "Manchester United|Liverpool|Arsenal",
     "Chelsea|Tottenham Hotspur:Tottenham|Everton",
     "Oldham Athletic|Wimbledon|Coventry City"
@@ -463,10 +463,10 @@ window.QUESTIONS = [
   ],
   [
     "History",
-    "Name a season when the Premier League had 20 clubs.",
-    "1995–96|1995-96",
-    "1996–97|1996-97",
-    "1997–98|1997-98"
+    "Name an early Premier League club that is no longer a regular in the division.",
+    "Blackburn Rovers|Leicester City",
+    "Oldham Athletic|Wimbledon|Coventry City",
+    "Swindon Town|Nottingham Forest"
   ],
   [
     "History",
@@ -477,10 +477,10 @@ window.QUESTIONS = [
   ],
   [
     "History",
-    "Name a Premier League champion known for winning the title once.",
-    "Leicester City|Blackburn Rovers",
-    "Leicester|Blackburn Rovers",
-    "The Foxes|Blackburn"
+    "Name a club that won the Premier League in the 2010s.",
+    "Manchester United|Manchester City",
+    "Chelsea|Leicester City",
+    "Liverpool"
   ],
   [
     "History",
@@ -519,17 +519,17 @@ window.QUESTIONS = [
   ],
   [
     "History",
-    "Name a current or former Premier League club that has won an English top-flight title and reached a European final.",
+    "Name a current or former Premier League club that won an English top-flight title and reached a European final.",
     "Manchester United|Liverpool|Chelsea",
     "Manchester City|Arsenal",
     "Aston Villa|Nottingham Forest"
   ],
   [
     "History",
-    "Name a club that has won the Premier League and a domestic cup.",
-    "Manchester United|Manchester City",
-    "Arsenal|Chelsea|Liverpool",
-    "Leicester City|Blackburn Rovers"
+    "Name a Premier League club from a city that has had more than one league club.",
+    "Manchester United|Liverpool|Arsenal",
+    "Manchester City|Everton|Aston Villa",
+    "Nottingham Forest|Sheffield United|West Bromwich Albion"
   ],
   [
     "History",
@@ -554,10 +554,10 @@ window.QUESTIONS = [
   ],
   [
     "History",
-    "Name a Premier League club that has played home matches at two different stadiums.",
-    "Tottenham Hotspur|West Ham United",
-    "Arsenal|Manchester City",
-    "Everton|Brighton"
+    "Name an English city that has had more than one Premier League club.",
+    "London|Manchester|Liverpool",
+    "Birmingham|Sheffield",
+    "Nottingham|Middlesbrough"
   ],
   [
     "History",
@@ -568,10 +568,10 @@ window.QUESTIONS = [
   ],
   [
     "History",
-    "Name a football club whose fans sing “You’ll Never Walk Alone”.",
-    "Liverpool",
-    "Celtic",
-    "Borussia Dortmund"
+    "Name a club whose supporters are known for a famous pre-match song.",
+    "Liverpool|West Ham United:West Ham",
+    "Celtic|Manchester City",
+    "Borussia Dortmund|Southampton"
   ],
   [
     "History",
@@ -582,31 +582,31 @@ window.QUESTIONS = [
   ],
   [
     "Football basics",
-    "How many points does a Premier League win earn?",
-    "3|Three",
-    "Three points",
-    "3 points"
+    "Name a Premier League club from the North West.",
+    "Manchester United|Liverpool|Manchester City",
+    "Everton|Burnley|Blackburn Rovers",
+    "Bolton Wanderers|Wigan Athletic|Blackpool"
   ],
   [
     "Football basics",
-    "How many points does a draw earn a Premier League club?",
-    "1|One",
-    "One point",
-    "1 point"
+    "Name a Premier League club from the south of England.",
+    "Arsenal|Chelsea|Tottenham Hotspur",
+    "Brighton|Southampton|AFC Bournemouth",
+    "Portsmouth|Crystal Palace|West Ham United"
   ],
   [
     "Football basics",
-    "How many clubs compete in a modern Premier League season?",
-    "20|Twenty",
-    "Twenty clubs",
-    "20 teams"
+    "Name a club that has been both promoted to and relegated from the Premier League.",
+    "Leicester City|Southampton",
+    "Sunderland|Norwich City",
+    "Blackpool|Wigan Athletic|Luton Town"
   ],
   [
     "Football basics",
-    "What is the top division of English men’s football called?",
-    "Premier League|The Premier League",
-    "EPL|English Premier League",
-    "The PL"
+    "Name a name used for England’s top football division.",
+    "Premier League|English Premier League",
+    "First Division|Football League First Division",
+    "EPL|The top flight"
   ],
   [
     "Football basics",
@@ -645,87 +645,73 @@ window.QUESTIONS = [
   ],
   [
     "Football basics",
-    "Name a Premier League club whose nickname is an animal.",
+    "Name a Premier League club with an animal nickname.",
     "Wolves|Foxes|Magpies",
-    "Eagles|Seagulls|Cherries",
-    "Canaries|Hornets|Bees"
+    "Eagles|Seagulls|Canaries",
+    "Bees|Hornets|Cherries"
   ],
   [
     "Football basics",
-    "Name a Premier League club with a bird on its crest or nickname.",
+    "Name a Premier League club with a bird on its crest or in its nickname.",
     "Crystal Palace|Brighton & Hove Albion",
     "Norwich City|Swansea City",
-    "Tottenham Hotspur"
+    "Tottenham Hotspur|Newcastle United"
   ],
   [
     "Football basics",
-    "Name a Premier League club whose nickname is the Saints.",
-    "Southampton",
-    "Southampton FC",
-    "The Saints"
+    "Name a Premier League club nicknamed after a bird or animal.",
+    "Wolves|Magpies|Foxes",
+    "Eagles|Seagulls|Canaries",
+    "Bees|Hornets|Cherries"
   ],
   [
     "Football basics",
-    "Name a Premier League club whose nickname is the Canaries.",
-    "Norwich City:Norwich",
-    "Norwich",
-    "The Canaries"
+    "Name a Premier League club with “United” in its name.",
+    "Manchester United|Newcastle United",
+    "Leeds United|Sheffield United",
+    "West Ham United"
   ],
   [
     "Football basics",
-    "Name a Premier League club whose nickname is the Clarets.",
-    "Burnley",
-    "Burnley FC",
-    "The Clarets"
+    "Name a Premier League club from the Midlands.",
+    "Aston Villa|Leicester City",
+    "Wolverhampton Wanderers|Nottingham Forest",
+    "West Bromwich Albion|Birmingham City|Derby County"
   ],
   [
     "Football basics",
-    "Name a Premier League club whose nickname is the Villans.",
-    "Aston Villa:Villa",
-    "Villa",
-    "The Villans"
+    "Name a London club that has played in the Premier League.",
+    "Arsenal|Chelsea|Tottenham Hotspur",
+    "West Ham United|Crystal Palace|Fulham",
+    "Brentford|Charlton Athletic|Queens Park Rangers"
   ],
   [
     "Football basics",
-    "Name a Premier League club whose nickname is the Eagles.",
-    "Crystal Palace",
-    "Palace",
-    "The Eagles"
+    "Name a Premier League club that plays in blue at home.",
+    "Chelsea|Everton|Manchester City",
+    "Leicester City|Crystal Palace",
+    "Aston Villa|Brighton & Hove Albion"
   ],
   [
     "Football basics",
-    "Name a Premier League club whose nickname is the Bees.",
-    "Brentford",
-    "Brentford FC",
-    "The Bees"
+    "Name a club that has played in the Premier League but is not always in the current division.",
+    "Leicester City|Southampton",
+    "Sunderland|Ipswich Town",
+    "Blackpool|Oldham Athletic"
   ],
   [
     "Football basics",
-    "Name a Premier League club whose nickname is the Hornets.",
-    "Watford",
-    "Watford FC",
-    "The Hornets"
+    "Name a Yorkshire club that has played in the Premier League.",
+    "Leeds United:Leeds",
+    "Sheffield United",
+    "Huddersfield Town"
   ],
   [
     "Football basics",
-    "Name a Premier League club whose nickname is the Potters.",
-    "Stoke City:Stoke",
-    "Stoke",
-    "The Potters"
-  ],
-  [
-    "Football basics",
-    "Name a Premier League club whose nickname is the Baggies.",
-    "West Bromwich Albion:West Brom",
-    "West Brom",
-    "The Baggies"
-  ],
-  [
-    "Football basics",
-    "Name a Premier League club that wears claret and blue.",
-    "Aston Villa:Villa",
-    "West Ham United:West Ham",
-    "Burnley"
+    "Name a Premier League club that has won a European trophy.",
+    "Manchester United|Liverpool|Chelsea",
+    "Manchester City|Arsenal",
+    "Tottenham Hotspur|Aston Villa"
   ],
   [
     "Football basics",
@@ -736,17 +722,31 @@ window.QUESTIONS = [
   ],
   [
     "Football basics",
-    "Name a Premier League club whose name ends with “City”.",
+    "Name a Premier League club that wears claret and blue.",
+    "Aston Villa:Villa",
+    "West Ham United:West Ham",
+    "Burnley"
+  ],
+  [
+    "Football basics",
+    "Name a Premier League club with “City” in its name.",
     "Manchester City:Man City|Leicester City:Leicester",
     "Norwich City|Swansea City",
     "Cardiff City|Birmingham City"
   ],
   [
     "Football basics",
-    "Name a club that has played in the Premier League and is based in Bedfordshire.",
-    "Luton Town:Luton",
-    "Luton Town|The Hatters",
-    "Luton Town FC"
+    "Name a Premier League club with “Rovers” or “Wanderers” in its name.",
+    "Blackburn Rovers|Wolverhampton Wanderers:Wolves",
+    "Bolton Wanderers|Doncaster Rovers",
+    "Tranmere Rovers|Wycombe Wanderers"
+  ],
+  [
+    "Football basics",
+    "Name an English county that has had a Premier League club.",
+    "Greater London|Lancashire|Merseyside",
+    "Yorkshire|West Midlands|Tyne and Wear",
+    "Suffolk|Bedfordshire|Norfolk"
   ],
   [
     "Football basics",
@@ -764,23 +764,23 @@ window.QUESTIONS = [
   ],
   [
     "Football basics",
-    "Name a Premier League club that plays at Craven Cottage.",
-    "Fulham",
-    "Fulham FC",
-    "The Cottagers"
+    "Name a Premier League club from the south coast.",
+    "Brighton|AFC Bournemouth:Bournemouth",
+    "Southampton",
+    "Portsmouth"
   ],
   [
     "Football basics",
-    "Name a Premier League club known as the Hammers.",
-    "West Ham United:West Ham",
-    "West Ham",
-    "The Hammers"
+    "Name a Premier League club whose home colours include red and white.",
+    "Liverpool|Arsenal|Manchester United",
+    "Nottingham Forest|Brentford|Southampton",
+    "Sunderland|AFC Bournemouth|Crystal Palace"
   ],
   [
     "Football basics",
-    "Name a Premier League club known as the Toffees.",
-    "Everton",
-    "Everton FC",
-    "The Toffees"
+    "Name a Premier League club often called “the Blues”.",
+    "Chelsea|Everton|Manchester City",
+    "Leicester City|Birmingham City",
+    "Cardiff City|Ipswich Town"
   ]
 ];
