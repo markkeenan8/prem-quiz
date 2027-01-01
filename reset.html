@@ -21,7 +21,7 @@
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
       saved.history = {};
       saved.active = null;
-      saved.dailyResetToken = '2026-12-31-question-bank-reset-v4';
+      saved.dailyResetToken = '2026-12-31-question-bank-reset-v5';
       localStorage.setItem(key, JSON.stringify(saved));
     } catch {
       localStorage.removeItem('topFlightDaily.v1');
