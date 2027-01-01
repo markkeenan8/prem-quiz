@@ -2,8 +2,8 @@
   'use strict';
   const app = document.getElementById('app');
   const STORE = 'topFlightDaily.v1';
-  const BANK_VERSION = 5;
-  const DAILY_RESET_TOKEN = '2026-12-31-question-bank-reset-v4';
+  const BANK_VERSION = 6;
+  const DAILY_RESET_TOKEN = '2026-12-31-question-bank-reset-v5';
   const ROUND_SIZE = 7;
   const CYCLE_DAYS = Math.floor(window.QUESTIONS.length / ROUND_SIZE);
   const today = () => new Date().toISOString().slice(0, 10);
@@ -79,24 +79,7 @@
     newRound(practice);
   }
   function qNow() { return window.QUESTIONS[state.active.deck[state.active.index]]; }
-  function answerMatch(question, answer) {
-    const target = norm(answer);
-    if (!target) return null;
-    const entries = [];
-    question.slice(2, 5).forEach((group, tier) => {
-      group.split('|').forEach(entry => {
-        const [name, ...aliases] = entry.split(':');
-        entries.push({ name, tier, candidates: [name, ...aliases].map(norm) });
-      });
-    });
-    const exact = entries.find(entry => entry.candidates.includes(target));
-    if (exact) return { x: exact.tier + 1, answer: exact.name };
-    if (target.length < 3) return null;
-    const partial = entries
-      .filter(entry => entry.candidates.some(candidate => candidate.length >= 3 && (candidate.includes(target) || target.includes(candidate))))
-      .sort((a, b) => a.tier - b.tier)[0];
-    return partial ? { x: partial.tier + 1, answer: partial.name } : null;
-  }
+  const answerMatch = window.answerMatch;
   function nextQuestion() {
     const g = state.active;
     g.index++;
