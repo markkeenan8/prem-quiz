@@ -18,6 +18,11 @@
     ['Crystal Palace', 'Fulham', 'Brentford', 'Charlton Athletic:Charlton'],
     ['Queens Park Rangers:QPR', 'Wimbledon', 'Watford']
   ]);
+  replace(8, 'Name a South Yorkshire club that has played in the Premier League.', [
+    ['Sheffield United'],
+    ['Barnsley', 'Sheffield Wednesday'],
+    []
+  ]);
   replace(11, 'Name an original Premier League club from the 1992/93 season.', [
     ['Arsenal', 'Aston Villa:Villa', 'Blackburn Rovers:Blackburn', 'Chelsea', 'Coventry City:Coventry', 'Crystal Palace', 'Everton', 'Ipswich Town:Ipswich'],
     ['Leeds United:Leeds', 'Liverpool', 'Manchester City:Man City', 'Manchester United:Man Utd', 'Middlesbrough', 'Norwich City:Norwich', 'Nottingham Forest:Forest'],
@@ -138,10 +143,10 @@
     ['Tottenham Hotspur:Tottenham', 'Manchester City:Man City', 'Everton', 'Newcastle United:Newcastle'],
     ['West Ham United:West Ham', 'Aston Villa:Villa', 'Sunderland', 'Brighton & Hove Albion:Brighton']
   ]);
-  replace(100, 'Name a Yorkshire club that has won the English top-flight title.', [
-    ['Leeds United:Leeds'],
-    ['Sheffield United', 'Sheffield Wednesday'],
-    ['Huddersfield Town:Huddersfield', 'Bradford City:Bradford']
+  replace(100, 'Name a Yorkshire club that has played in the Premier League.', [
+    ['Leeds United:Leeds', 'Sheffield United'],
+    ['Bradford City:Bradford', 'Huddersfield Town:Huddersfield'],
+    ['Sheffield Wednesday', 'Barnsley', 'Hull City:Hull']
   ]);
   replace(104, 'Name a Premier League club from a coastal city or town.', [
     ['Liverpool', 'Brighton & Hove Albion:Brighton', 'AFC Bournemouth:Bournemouth'],
