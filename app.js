@@ -2,8 +2,8 @@
   'use strict';
   const app = document.getElementById('app');
   const STORE = 'topFlightDaily.v1';
-  const BANK_VERSION = 6;
-  const DAILY_RESET_TOKEN = '2026-12-31-question-bank-reset-v5';
+  const BANK_VERSION = 7;
+  const DAILY_RESET_TOKEN = '2027-01-01-question-bank-reset-v6';
   const ROUND_SIZE = 7;
   const CYCLE_DAYS = Math.floor(window.QUESTIONS.length / ROUND_SIZE);
   const today = () => new Date().toISOString().slice(0, 10);
@@ -83,6 +83,7 @@
   function nextQuestion() {
     const g = state.active;
     g.index++;
+    g.awaitingNext = false;
     g.deadline = state.settings.timer ? Date.now() + 25000 : null;
     hintOpen = false; message = ''; messageGood = false;
     if (g.index >= ROUND_SIZE) {
@@ -103,8 +104,9 @@
       messageGood = false; renderGame(true); return;
     }
     g.results.push({ name: match.answer, x: match.x, topic: qNow()[0], rare: qNow()[4].split('|')[0].split(':')[0] });
+    g.awaitingNext = true;
     tone(false);
-    nextQuestion();
+    save(); renderGame(true);
   }
   function passQuestion(reason = 'Passed') {
     const g = state.active;
@@ -124,6 +126,7 @@
   function updateClock() {
     if (!state.active) return;
     const g = state.active;
+    if (g.awaitingNext) return;
     if (state.settings.timer && g.deadline && Date.now() >= g.deadline) { passQuestion('Time up'); return; }
     const node = document.getElementById('clock');
     if (node) node.textContent = state.settings.timer ? String(Math.max(0, Math.ceil((g.deadline - Date.now()) / 1000))) : '∞';
@@ -164,17 +167,22 @@
     const journeyScore = g.results.reduce((sum, r) => sum + r.x, 0);
     document.body.classList.toggle('settings-large', state.settings.size === 'large');
     document.body.classList.toggle('settings-largest', state.settings.size === 'largest');
-    app.innerHTML = `${renderTourMap(g.date, journeyScore, true)}<div class="game-top"><span class="game-count">${g.practice ? 'Practice round' : 'Daily'} · question ${i + 1} of 7</span><div class="clock"><span class="clock-ring" id="clockRing"><span id="clock">${state.settings.timer ? Math.max(0, Math.ceil((g.deadline - Date.now()) / 1000)) : '∞'}</span></span></div></div>
+    const answered = !!g.awaitingNext;
+    const lastResult = answered ? g.results[g.results.length - 1] : null;
+    app.innerHTML = `${renderTourMap(g.date, journeyScore, true)}<div class="game-top"><span class="game-count">${g.practice ? 'Practice round' : 'Daily'} · question ${i + 1} of 7</span><div class="clock"><span class="clock-ring" id="clockRing"><span id="clock">${state.settings.timer && !answered ? Math.max(0, Math.ceil((g.deadline - Date.now()) / 1000)) : state.settings.timer ? '✓' : '∞'}</span></span></div></div>
       <div class="route" aria-label="Question ${i + 1} of 7">${Array.from({ length: 7 }, (_, k) => `<span class="stop ${k < i ? 'done' : k === i ? 'current' : ''}"></span>`).join('')}</div>
       <section class="question-card"><div class="question-category">${esc(q[0])}</div><h2>${esc(q[1])}</h2><div class="question-hint" id="hintText">${hintOpen ? esc(hintFor(q[0])) : ''}</div>
-      <form class="answer-form" id="answerForm"><input id="answer" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><button class="go">Go →</button></form>
-      <div class="feedback ${messageGood ? 'good' : ''}" role="status">${esc(message)}</div>
-      <div class="game-links"><button class="text-button" id="hintBtn">${hintOpen ? 'Hide hint' : 'Need a hint?'}</button><button class="pass" id="passBtn">Pass question →</button></div>
-      <div class="question-note">A wrong guess costs nothing. Keep trying while there’s time.</div></section>`;
-    document.getElementById('answerForm').onsubmit = e => { e.preventDefault(); submitAnswer(document.getElementById('answer').value); };
-    document.getElementById('passBtn').onclick = () => passQuestion();
-    document.getElementById('hintBtn').onclick = () => { hintOpen = !hintOpen; renderGame(true); document.getElementById('answer')?.focus(); };
-    document.getElementById('answer')?.focus();
+      ${answered ? '' : '<form class="answer-form" id="answerForm"><input id="answer" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><button class="go">Go →</button></form>'}
+      <div class="feedback ${answered || messageGood ? 'good' : ''}" role="status">${answered ? `Accepted: ${esc(lastResult.name)} — ${lastResult.x}× multiplier` : esc(message)}</div>
+      <div class="game-links">${answered ? '<button class="go next-question" id="nextBtn">Next question →</button>' : '<button class="text-button" id="hintBtn">' + (hintOpen ? 'Hide hint' : 'Need a hint?') + '</button><button class="pass" id="passBtn">Pass question →</button>'}</div>
+      <div class="question-note">${answered ? 'Your multiplier is locked in. Continue when you’re ready.' : 'A wrong guess costs nothing. Keep trying while there’s time.'}</div></section>`;
+    if (answered) document.getElementById('nextBtn').onclick = () => nextQuestion();
+    else {
+      document.getElementById('answerForm').onsubmit = e => { e.preventDefault(); submitAnswer(document.getElementById('answer').value); };
+      document.getElementById('passBtn').onclick = () => passQuestion();
+      document.getElementById('hintBtn').onclick = () => { hintOpen = !hintOpen; renderGame(true); document.getElementById('answer')?.focus(); };
+      document.getElementById('answer')?.focus();
+    }
     if (ticker) clearInterval(ticker);
     ticker = setInterval(updateClock, 250);
   }
