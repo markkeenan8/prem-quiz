@@ -32,6 +32,10 @@ for (const index of [36, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47]) {
   const count = questions[index].slice(2, 5).flatMap(group => group.split('|').filter(Boolean)).length;
   if (count < 18) errors.push(`Broad player question ${index + 1} has only ${count} accepted names`);
 }
+for (const [index, minCount] of [[78, 15], [135, 25]]) {
+  const count = questions[index].slice(2, 5).flatMap(group => group.split('|').filter(Boolean)).length;
+  if (count < minCount) errors.push(`Broad question ${index + 1} has only ${count} accepted answers; expected at least ${minCount}`);
+}
 const checks = [
   [questions[0], 'Man United'],
   [questions[0], 'Man Utd'],
@@ -64,6 +68,15 @@ const checks = [
   [questions[89], 'Man United'],
   [questions[90], 'Chelsea'],
   [questions[91], 'Spurs'],
+  [questions[78], 'Fulham'],
+  [questions[78], 'Coventry'],
+  [questions[78], 'Sunderland'],
+  [questions[78], 'Wimbledon'],
+  [questions[135], 'Niall Quinn'],
+  [questions[135], 'Stephen Hunt'],
+  [questions[135], 'Ian Harte'],
+  [questions[135], 'Aiden McGeady'],
+  [questions[135], 'Shane Long'],
 ];
 for (const [q, answer] of checks) {
   if (!answerMatch(q, answer)) errors.push(`Known valid answer is rejected: “${answer}” for “${q[1]}”`);
