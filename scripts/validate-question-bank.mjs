@@ -2,34 +2,19 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const window = {};
-vm.runInNewContext(fs.readFileSync('questions.js', 'utf8'), { window });
-vm.runInNewContext(fs.readFileSync('question-bank-updates.js', 'utf8'), { window });
+const context = { window };
+vm.runInNewContext(fs.readFileSync('questions.js', 'utf8'), context);
+vm.runInNewContext(fs.readFileSync('question-bank-updates.js', 'utf8'), context);
+vm.runInNewContext(fs.readFileSync('answer-matching.js', 'utf8'), context);
 const questions = window.QUESTIONS;
-const norm = value => String(value).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
-function answerMatch(question, answer) {
-  const target = norm(answer);
-  if (!target) return null;
-  const entries = [];
-  question.slice(2, 5).forEach((group, tier) => {
-    group.split('|').forEach(entry => {
-      if (!entry) return;
-      const [name, ...aliases] = entry.split(':');
-      entries.push({ name, tier, candidates: [name, ...aliases].map(norm) });
-    });
-  });
-  const exact = entries.find(entry => entry.candidates.includes(target));
-  if (exact) return { x: exact.tier + 1, answer: exact.name };
-  if (target.length < 3) return null;
-  const partial = entries.filter(entry => entry.candidates.some(candidate => candidate.length >= 3 && (candidate.includes(target) || target.includes(candidate)))).sort((a, b) => a.tier - b.tier)[0];
-  return partial ? { x: partial.tier + 1, answer: partial.name } : null;
-}
+const answerMatch = window.answerMatch;
 const errors = [];
 if (questions.length !== 147) errors.push(`Expected 147 questions, got ${questions.length}`);
 const seen = new Set();
 for (const [index, q] of questions.entries()) {
   if (q.length !== 5) errors.push(`Question ${index + 1} must have topic, prompt, and three answer tiers`);
   if (!q[1]?.trim()) errors.push(`Question ${index + 1} has no prompt`);
-  const prompt = norm(q[1]);
+  const prompt = q[1].toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
   if (seen.has(prompt)) errors.push(`Duplicate prompt: ${q[1]}`);
   seen.add(prompt);
   const candidates = q.slice(2, 5).flatMap(group => group.split('|').filter(Boolean).flatMap(entry => entry.split(':')));
@@ -37,7 +22,10 @@ for (const [index, q] of questions.entries()) {
   for (const answer of candidates) if (!answerMatch(q, answer)) errors.push(`Question ${index + 1} does not accept its own answer ${answer}`);
 }
 const checks = [
-  [questions[48], 'Arne Slot'],
+  [questions[0], 'Man United'],
+  [questions[0], 'Man Utd'],
+  [questions[100], 'Bradford'],
+  [questions[48], 'Slot'],
   [questions[32], 'Bosingwa'],
   [questions[29], 'Varane'],
   [questions[29], 'Barthez'],
@@ -51,4 +39,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`Validated ${questions.length} questions and six known-answer cases.`);
+console.log(`Validated ${questions.length} questions and ${checks.length} real-world answer variants using the app matcher.`);
