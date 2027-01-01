@@ -228,6 +228,11 @@
     ['Burnley', 'Watford', 'Norwich City:Norwich'],
     ['Sheffield United', 'Luton Town:Luton', 'Ipswich Town:Ipswich']
   ]);
+  replace(78, 'Name a Premier League club that has used more than one stadium for home matches.', [
+    ['Arsenal', 'Tottenham Hotspur:Tottenham:Spurs', 'West Ham United:West Ham', 'Manchester City:Man City'],
+    ['Everton', 'Brighton & Hove Albion:Brighton', 'Fulham', 'Leicester City:Leicester', 'Southampton', 'Sunderland'],
+    ['Middlesbrough', 'Bolton Wanderers:Bolton', 'Wigan Athletic:Wigan', 'Coventry City:Coventry', 'Derby County:Derby', 'Swansea City:Swansea', 'Cardiff City:Cardiff', 'Charlton Athletic:Charlton', 'Wimbledon', 'Reading']
+  ]);
   replace(95, 'Name a Premier League club whose full name ends in “United”.', [
     ['Manchester United:Man Utd', 'Newcastle United:Newcastle'],
     ['West Ham United:West Ham', 'Sheffield United'],
@@ -350,7 +355,7 @@
     ['Players','Name an Ivorian player who has played in the Premier League.','Didier Drogba|Yaya Touré|Kolo Touré','Wilfried Zaha|Nicolas Pépé','Emmanuel Eboué|Salomon Kalou|Maxwel Cornet'],
     ['Players','Name a Ghanaian player who has played in the Premier League.','Michael Essien|Thomas Partey','Mohammed Kudus|Jordan Ayew','Asamoah Gyan|Tony Yeboah|Sulley Muntari|Daniel Amartey'],
     ['Players','Name a Scottish player who has played in the Premier League.','Andy Robertson|John McGinn|Scott McTominay','Darren Fletcher|James McFadden|Kieran Tierney','Billy Gilmour|Gary McAllister|Gordon Strachan'],
-    ['Players','Name a Republic of Ireland player who has played in the Premier League.','Roy Keane|Robbie Keane|Shay Given','Damien Duff|Richard Dunne|Seamus Coleman','James McClean|Stephen Ireland|Kevin Doyle'],
+    ['Players','Name a Republic of Ireland international who played in the Premier League.','Roy Keane|Robbie Keane|Shay Given|Damien Duff|Seamus Coleman|John O’Shea|Niall Quinn|Stephen Ireland','Richard Dunne|Kevin Doyle|James McClean|Shane Long|Robbie Brady|Wes Hoolahan|Steve Finnan|Ian Harte|Stephen Hunt|Kevin Kilbane','Stephen Ward|Jonathan Walters|Glenn Whelan|Matt Doherty|James McCarthy|Jeff Hendrick|Aiden McGeady|Cyrus Christie|Stephen Kelly|Gary Kelly|Gary Breen|Phil Babb|Steve Staunton|Denis Irwin|Jason McAteer|Lee Carsley|Daryl Murphy|Keith Andrews|Anthony Pilkington|Stephen Quinn|Kevin Foley|Alan McLoughlin|Clinton Morrison|Graham Kavanagh|David Connolly|Alan Kelly|Noel Hunt|Shane Duffy|Chiedozie Ogbene|Andrew Omobamidele'],
     ['Players','Name a player who has played for both Manchester clubs in the Premier League.','Carlos Tevez','Peter Schmeichel','Owen Hargreaves'],
     ['Players','Name a player who has played for both Arsenal and Manchester City in the Premier League.','Samir Nasri|Gaël Clichy|Kolo Touré','Emmanuel Adebayor|Bacary Sagna','Patrick Vieira'],
     ['Players','Name a player who has played for both Liverpool and Chelsea in the Premier League.','Mohamed Salah|Fernando Torres','Daniel Sturridge|Joe Cole|Yossi Benayoun','Raúl Meireles|Victor Moses|Boudewijn Zenden'],
